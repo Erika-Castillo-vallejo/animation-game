@@ -1,0 +1,194 @@
+:root {
+  --dark-brown: #a54a38;
+  --light-brown: #bf624c;
+  --dark-green: #51af5e;
+  --sky: #CCEFFF;
+  --shadow: 0 19px 38px rgba(0,0,0,0.30),
+            0 15px 12px rgba(0,0,0,0.22);
+}
+
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 60px; /* más abajo */
+  counter-reset: score;
+  min-height: 100vh;
+  margin: 0;
+  place-items: start center;
+  width: 100%;
+  background: rgb(106,  173, 103);
+  }
+
+.phone {
+  background: #CCEFFF;
+  border: 8px solid black;
+  border-radius: 40px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  height: 600px;
+  position: relative;
+  width: 300px;
+  margin-top:80px;
+}
+
+.home-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+h1 {
+  margin: 10px 0;
+  color: var(--dark-brown);
+  font-size: 28px;
+}
+
+.home-content h1 {
+  margin: 0 0 15px;
+  font-size: 2.5rem;
+  color: #db6aa3;
+  text-shadow: 2px 2px 0 #0b0b0a;
+  line-height: 1.1;
+}
+
+.intro {
+  font-size: 1.15rem;
+  color: #000000;
+  background:  #db6aa3;
+  padding: 14px 16px;
+  border-radius: 18px;
+  margin: 0 auto 20px;
+  max-width: 320px;
+  line-height: 1.5;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.video-box {
+  width: 100%;
+  border: 5px solid black;
+  border-radius: 25px;
+  overflow: hidden;
+  background: white;
+  margin-bottom: 25px;
+}
+
+.video-box video {
+  width: 100%;
+  display: block;
+}
+
+.mode-btn {
+  display: inline-block;
+  width: 220px;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #0a0a0a;
+  text-shadow: 1px 1px 0 #f3067d;
+  padding: 14px 20px;
+  border-radius: 30px;
+  border: 4px solid #db6aa3;
+  box-shadow: 0 6px 0 #76fa3ef7;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mode-btn:first-child {
+  background: linear-gradient(to bottom, #4BA6F8, #40c9e1);
+}
+
+.mode-btn:last-child {
+  background: linear-gradient(to bottom,#ffc106, #f7e924);
+}
+
+.mode-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 9px 0 rgba(0, 0, 0, 0.12);
+}
+
+.mode-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.15);
+}
+
+.phone {
+  margin-top: 80px;
+  width: 300px;
+  height: 600px;
+}
+
+/* móvil pequeño */
+@media (max-width: 360px) {
+  .phone {
+    margin-top: 5px;
+  }
+}
+
+/* otros móviles */
+@media (min-width: 375px) and (max-width: 375.9px) {
+  .phone {
+    width: 320px;
+    height: 640px;
+  }
+}
+
+@media (min-width: 376px) and (max-width: 480px) {
+  .phone {
+    margin-top: 100px;
+    width: 320px;
+    height: 640px;
+  }
+}
+
+/* tablet */
+@media (min-width: 481px) and (max-width: 539px) {
+  .phone {
+    width: 330px;
+    height: 660px;
+  }
+}
+
+@media (min-width: 540px) and (max-width: 540.9px) {
+  .phone {
+    margin-top: -30px;
+    width: 330px;
+    height: 660px;
+  }
+}
+
+@media (min-width: 541px) and (max-width: 767px) {
+  .phone {
+    margin-top: 255px;
+    width: 360px;
+    height: 690px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 819px) {
+  .phone {
+    margin-top: 140px;
+    width: 360px;
+    height: 690px;
+  }
+}
+
+@media (min-width: 820px) and (max-width: 852px) {
+  .phone {
+    margin-top: 160px;
+    width: 420px;
+    height: 750px;
+  }
+}
+
+@media (min-width: 852px) and (max-width: 1024px) {
+  .phone {
+    margin-top: 160px;
+    width: 420px;
+    height: 750px;
+  }
+}
+
+

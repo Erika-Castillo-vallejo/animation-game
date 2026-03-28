@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bunny Points 🟰</title>
+  <link rel="icon" href="bunny-4.ico">
+  <link rel="stylesheet" href="Timesup.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <div class="tablet">
+    <h1>Time's Up!</h1>
+
+    <div class="video-box">
+      <video autoplay muted loop playsinline>
+        <source src="bunny.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <p id="score-text" class="score-message"></p>
+    <div id="score-carrots" class="carrot-score"></div>
+
+    <div class="button-group">
+      <a href="#" id="play-again" class="cloud-button play-btn">Play Again</a>
+      <a href="index.html" class="cloud-button home-btn">Back Home</a>
+    </div>
+  </div>
+
+<audio id="win-sound" preload="auto">
+  <source src="sounds/tun-tun.mp3" type="audio/mpeg">
+</audio>
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const score = Number(params.get("score")) || 0;
+
+const scoreText = document.getElementById("score-text");
+const carrotsBox = document.getElementById("score-carrots");
+const sound = document.getElementById("win-sound");
+
+scoreText.textContent = "Amazing! You collected " + score + " carrots!";
+
+// crear zanahorias
+for (let i = 0; i < score; i++) {
+  const carrot = document.createElement("span");
+  carrot.textContent = "🥕";
+  carrot.classList.add("carrot");
+  carrotsBox.appendChild(carrot);
+}
+
+// lanzar confetti automáticamente
+window.onload = function () {
+
+  confetti({
+    particleCount: 150,
+    spread: 90,
+    origin: { y: 0.6 }
+  });
+
+};
+
+// sonido cuando el usuario toca la pantalla
+document.body.addEventListener("click", function () {
+  sound.currentTime = 0;
+  sound.play();
+}, { once: true });
+
+const playAgainBtn = document.getElementById("play-again");
+const lastGame = localStorage.getItem("lastGame");
+
+if (lastGame) {
+  playAgainBtn.href = lastGame;
+} else {
+  playAgainBtn.href = "index.html";
+}
+
+</script>
+</body>
+</html>

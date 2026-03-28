@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🥕Little Bunny Math 🐰</title>
+  <link rel="icon" href="bunny-1.ico">
+  <link rel="stylesheet" href="animation.css">
+</head>
+<body>
+
+  <div class="phone">
+
+    <div class="home-content">
+      <h1>Protect the Burrow</h1>
+
+      <p class="intro">
+        <strong>Help the bunnies by solving math problems and winning carrots! 🥕🥕🥕</strong> 
+      </p>
+
+      <div class="video-box">
+        <video autoplay muted loop playsinline>
+          <source src="tres-bunnies.mp4" type="video/mp4">
+        </video>
+      </div>
+
+      <div class="menu-buttons">
+        <a href="addition.html" class="mode-btn">Addition + </a>
+        <a href="subtraction.html" class="mode-btn">Subtraction - </a>
+      </div>
+    </div>
+
+  </div>
+
+<audio id="win-sound" preload="auto" loop>
+  <source src="sounds/bip.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  document.body.addEventListener("click", () => {
+  document.getElementById("win-sound").play();
+}, { once: true });
+</script>
+</body>
+</html>

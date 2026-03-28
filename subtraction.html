@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunny Minus ➖</title>
+    <link rel="icon" href="bunny-2.ico">
+    <link rel="stylesheet" href="operations.css">
+</head>
+<style>
+  body {
+    background-color: rgb(247, 206, 70);
+  }
+</style>
+<body>
+<div class="game-container">
+
+<!-- TOP BAR -->
+<header class="top-bar">
+    <div class="timer-box">
+      <span class="icon">⏰</span>
+      <span id="timer">1:30</span>
+  </div>
+    <div class="carrot-box">
+      <span class="icon">Score:</span>
+    <div id="carrots-display" class="carrots-display"></div>
+      <span id="carrot-count">0 / 5</span>
+  </div>
+</header>
+<h1 class="game-mode-title">Subtraction - 🐰 </h1>
+
+
+    <!-- OPERATION PANEL -->
+ <section class="operation-panel hidden" id="operation-panel">
+   <div id="operation-visual" class="operation-visual"></div>
+   <div id="operation-numbers" class="operation-numbers"></div>
+   <h2>Solve the subtraction</h2>
+</section>
+
+     <!-- BURROW PANEL -->
+  <section class="burrow-panel hidden" id="burrow-panel">
+  <h3>Your answer</h3>
+    <div class="burrow-box">
+    <div class="burrow-label">Burrow</div>
+    <div id="burrow-answer" class="burrow-answer"></div>
+    <div id="burrow-number" class="burrow-number">0</div>
+</div>
+
+  <div class="answer-controls">
+    <button onclick="addBunny()" type="button">Add Bunny</button>
+    <button onclick="removeBunny()" type="button">Remove Bunny</button>
+    <button onclick="checkAnswer()" type="button">Check</button>
+  </div>
+</section>
+
+     <!-- PHONE / GAME AREA -->
+<main class="phone">
+
+    <!-- bunny 1 -->
+ <div class="layer-1 bunny" data-bunny="1">
+    <input type="checkbox" onclick="this.checked=false; catchCurrentBunny(this)">
+    <div class="bunny-number">2</div>
+    <div class="left-ear--outer"></div>
+    <div class="left-ear--inner"></div>
+    <div class="right-ear--outer"></div>
+    <div class="right-ear--inner"></div>
+  <div class="head">
+    <div class="head__eye head__eye--left"></div>
+    <div class="head__eye head__eye--right"></div>
+  </div>
+</div>
+
+    <!-- bunny 2 -->
+ <div class="layer-2 bunny" data-bunny="2">
+    <input type="checkbox" onclick="this.checked=false; catchCurrentBunny(this)">
+    <div class="bunny-number">3</div>
+    <div class="left-ear--outer"></div>
+    <div class="left-ear--inner"></div>
+    <div class="right-ear--outer"></div>
+    <div class="right-ear--inner"></div>
+  <div class="head">
+    <div class="head__eye head__eye--left"></div>
+    <div class="head__eye head__eye--right"></div>
+  </div>
+</div>
+
+     <!-- wall 1 -->
+  <div class="layer-3">
+    <div class="lawn"></div>
+    <div class="land"></div>
+  </div>
+
+     <!-- bunny 3 -->
+  <div class="layer-4 bunny" data-bunny="3">
+    <input type="checkbox" onclick="this.checked=false; catchCurrentBunny(this)">
+    <div class="bunny-number">1</div>
+    <div class="left-ear--outer"></div>
+    <div class="left-ear--inner"></div>
+    <div class="right-ear--outer"></div>
+    <div class="right-ear--inner"></div>
+    <div class="head">
+    <div class="head__eye head__eye--left"></div>
+    <div class="head__eye head__eye--right"></div>
+  </div>
+</div>
+
+      <!-- wall 2 -->
+    <div class="layer-5">
+        <div class="lawn"></div>
+        <div class="land"></div>
+     </div>
+
+      <!-- bunny 4 -->
+ <div class="layer-6 bunny" data-bunny="4">
+    <input type="checkbox" onclick="this.checked=false; catchCurrentBunny(this)">
+    <div class="bunny-number">4</div>
+    <div class="left-ear--outer"></div>
+    <div class="left-ear--inner"></div>
+    <div class="right-ear--outer"></div>
+    <div class="right-ear--inner"></div>
+  <div class="head">
+    <div class="head__eye head__eye--left"></div>
+    <div class="head__eye head__eye--right"></div>
+  </div>
+</div>
+
+     <!-- wall 3 -->
+  <div class="layer-7">
+    <div class="lawn"></div>
+    <div class="land"></div>
+  </div>
+
+     <!-- lawn -->
+  <div class="layer-8">
+    <div class="layer-8__left-lawn"></div>
+    <div class="layer-8__center-lawn"></div>
+    <div class="layer-8__right-lawn"></div>
+  </div>
+
+     <!-- clouds -->
+   <div class="layer-9">
+     <div class="layer-9__left-cloud"></div>
+     <div class="layer-9__right-cloud"></div>
+   </div>
+
+   <div class="layer-10">
+     <div class="layer-10__left-cloud"></div>
+     <div class="layer-10__right-cloud"></div>
+   </div>
+
+     <!-- HITBOXES -->
+    <button class="hitbox-1" type="button" onclick="catchFromHitbox('.layer-1')"></button>
+    <button class="hitbox-3" type="button" onclick="catchFromHitbox('.layer-4')"></button>
+</main>
+
+  <div id="message-box" class="message-box hidden">
+     <p id="message-text"></p>
+  </div>
+
+     <!-- FINAL SCREEN -->
+  <section id="final-screen" class="final-screen hidden">
+    <h2>Time is over!</h2>
+    <p id="final-score">You collected 0 carrots.</p>
+    <button type="button" id="play-again">Play Again</button>
+    <a href="index.html" class="home-button">Back Home</a>
+  </section>
+</div>
+
+<audio id="win-sound" preload="auto">
+  <source src="sounds/start.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="correct-sound" preload="auto">
+  <source src="sounds/score-game.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="wrong-sound" preload="auto">
+  <source src="sounds/fail2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+const correctSound = document.getElementById("correct-sound");
+const wrongSound = document.getElementById("wrong-sound");
+
+let firstNumber = null;
+let secondNumber = null;
+let answerCount = 0;
+let carrotCount = 0;
+let timeLeft = 90;
+let timerInterval = null;
+
+
+ document.body.addEventListener("click", () => {
+  winSound.play().catch(() => {});
+}, { once: true });
+
+
+  /* =====  SONIDO  ===== */
+function playCatchSound(){
+ if(audioCtx.state === "suspended"){
+    audioCtx.resume();
+  }
+  const oscillator = audioCtx.createOscillator();
+  const gainNode = audioCtx.createGain();
+
+  oscillator.type = "square";
+  oscillator.frequency.setValueAtTime(700, audioCtx.currentTime);
+
+  gainNode.gain.setValueAtTime(0.2, audioCtx.currentTime);
+  gainNode.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
+
+  oscillator.connect(gainNode);
+  gainNode.connect(audioCtx.destination);
+
+  oscillator.start(audioCtx.currentTime);
+  oscillator.stop(audioCtx.currentTime + 0.06);
+
+}
+
+     /* ====== NÚMEROS ALEATORIOS ====== */
+function getRandomNumber(){
+  return Math.floor(Math.random() * 5) + 1;
+}
+
+function setRandomBunnyNumbers(){
+  const bunnyNumbers = document.querySelectorAll(".bunny-number");
+   bunnyNumbers.forEach(function(bunnyNumber){
+    bunnyNumber.textContent = getRandomNumber();
+  });
+
+}
+
+     /* ===== CAPTURAR CONEJO ====== */
+function catchCurrentBunny(element){
+   const number = parseInt(
+    element.parentElement.querySelector(".bunny-number").textContent
+  );
+
+  catchBunny(number);
+  playCatchSound();
+
+}
+
+function catchFromHitbox(layerSelector){
+    const bunny = document.querySelector(layerSelector);
+    const number = parseInt(
+    bunny.querySelector(".bunny-number").textContent
+  );
+
+  catchBunny(number);
+  playCatchSound();
+
+}
+
+    /* ===== GUARDAR NÚMEROS ===== */
+function catchBunny(number){
+  if(timeLeft <= 0) return;
+  if(firstNumber === null){
+  firstNumber = number;
+}
+ else if(secondNumber === null){
+
+  if(number > firstNumber){
+    return;
+  }
+
+  secondNumber = number;
+  showOperation();
+}
+
+
+}
+
+/* ====== MOSTRAR OPERACIÓN ====== */
+function showOperation(){
+
+  const operationPanel = document.getElementById("operation-panel");
+  const operationVisual = document.getElementById("operation-visual");
+  const operationNumbers = document.getElementById("operation-numbers");
+  const burrowPanel = document.getElementById("burrow-panel");
+
+  const firstBunnies = "🐰".repeat(firstNumber);
+  const secondBunnies = "🐰".repeat(secondNumber);
+
+  operationPanel.classList.remove("hidden");
+  burrowPanel.classList.remove("hidden");
+
+  operationVisual.textContent = firstBunnies + " - " + secondBunnies;
+
+  operationNumbers.textContent = firstNumber + " - " + secondNumber;
+}
+
+/* ===== RESPUESTA DEL NIÑO ====== */
+
+function addBunny(){
+
+  if(timeLeft <= 0) return;
+
+  answerCount++;
+
+  const burrow = document.getElementById("burrow-answer");
+  const burrowNumber = document.getElementById("burrow-number");
+
+  burrow.textContent = "🐰".repeat(answerCount);
+  burrowNumber.textContent = answerCount;
+}
+
+function removeBunny(){
+  if(timeLeft <= 0) return;
+  if(answerCount > 0){
+    answerCount--;
+  }
+
+  const burrow = document.getElementById("burrow-answer");
+  const burrowNumber = document.getElementById("burrow-number");
+
+  burrow.textContent = "🐰".repeat(answerCount);
+  burrowNumber.textContent = answerCount;
+}
+
+/* ==== ZANAHORIAS ===== */
+
+function addCarrot(){
+
+  carrotCount++;
+
+  document.getElementById("carrot-count").textContent =
+    carrotCount + " / 5";
+
+  document.getElementById("carrots-display").textContent =
+    "🥕".repeat(carrotCount);
+}
+
+/* ===== VERIFICAR RESPUESTA ===== */
+
+function checkAnswer(){
+  if(timeLeft <= 0) return;
+  const correctAnswer = firstNumber - secondNumber;
+
+  if(answerCount === correctAnswer){
+    showMessage("Correct! 🎉");
+    showFlyingCarrot();
+    addCarrot();
+
+    correctSound.currentTime = 0;
+    correctSound.play().catch(() => {});
+
+    setTimeout(function(){
+      resetRound();
+    },900);
+
+  }
+
+  else{
+
+    showMessage("The bunnies need you! Try again!\n🐾");
+
+    wrongSound.currentTime = 0;
+    wrongSound.play().catch(() => {});
+  }
+}
+
+/* ===== REINICIAR RONDA ====== */
+
+function resetRound(){
+
+  firstNumber = null;
+  secondNumber = null;
+  answerCount = 0;
+
+  document.getElementById("operation-visual").textContent = "";
+  document.getElementById("operation-numbers").textContent = "";
+  document.getElementById("burrow-answer").textContent = "";
+  document.getElementById("burrow-number").textContent = "0";
+
+  document.getElementById("operation-panel").classList.add("hidden");
+  document.getElementById("burrow-panel").classList.add("hidden");
+
+  setRandomBunnyNumbers();
+
+}
+
+/* ===== TEMPORIZADOR ====== */
+
+function updateTimerDisplay(){
+
+  const minutes = Math.floor(timeLeft / 60);
+  const seconds = timeLeft % 60;
+
+  const formattedSeconds =
+  seconds < 10 ? "0" + seconds : seconds;
+
+  document.getElementById("timer").textContent =
+    minutes + ":" + formattedSeconds;
+}
+
+function startTimer(){
+  updateTimerDisplay();
+
+  timerInterval = setInterval(function(){
+    timeLeft--;
+    updateTimerDisplay();
+
+    if(timeLeft <= 0){
+      clearInterval(timerInterval);
+      timeLeft = 0;
+      updateTimerDisplay();
+      endGame();
+    }
+
+  },1000);
+}
+
+function endGame(){
+  window.location.href = "Timesup.html?score=" + carrotCount;
+}
+
+
+function showMessage(text){
+    
+  const box = document.getElementById("message-box");
+  const message = document.getElementById("message-text");
+  message.textContent = text;
+  box.classList.remove("hidden");
+  setTimeout(function(){
+  box.classList.add("hidden");
+},2800);
+}
+
+
+function showFlyingCarrot(){
+
+  const carrot = document.createElement("div");
+  carrot.classList.add("flying-carrot");
+  carrot.textContent = "🥕";
+
+  document.body.appendChild(carrot);
+
+  const carrotCounter = document.getElementById("carrots-display");
+
+  const targetRect = carrotCounter.getBoundingClientRect();
+  const carrotRect = carrot.getBoundingClientRect();
+
+  const targetX = targetRect.left + (targetRect.width / 2) - (carrotRect.width / 2);
+  const targetY = targetRect.top + (targetRect.height / 2) - (carrotRect.height / 2);
+
+  setTimeout(function(){
+    carrot.style.left = targetX + "px";
+    carrot.style.top = targetY + "px";
+    carrot.style.transform = "scale(0.5) rotate(25deg)";
+  },50);
+
+  setTimeout(function(){
+    carrot.style.opacity = "0";
+  },950);
+
+  setTimeout(function(){
+    carrot.remove();
+  },1300);
+
+}
+
+document.body.addEventListener("click", () => {
+  document.getElementById("win-sound").play();
+}, { once: true });
+
+localStorage.setItem("lastGame", "subtraction.html");
+
+setRandomBunnyNumbers();
+updateTimerDisplay();
+startTimer();
+   </script>
+  </body>
+</html>
